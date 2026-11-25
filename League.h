@@ -16,8 +16,7 @@ class League{
         std::vector<Team> standings;
 
     public:
-    //Constructors
-    League();
+    //Constructor
     explicit League(std::string leagueName);
 
     //Getters

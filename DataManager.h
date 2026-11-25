@@ -4,6 +4,7 @@
 #include <string>
 #include <vector>
 #include "Match.h"
+#include "Team.h"
 #include "UserFavorites.h"
 
 //Responsibile: handles reading match fixture data from localtext files
@@ -11,16 +12,15 @@
 
 class DataManager {
     private:
-        std::string fixtureFilePath;
+        std::string csvFilePath;
 
     public:
-        DataManager();
         explicit DataManager(std::string filePath);
 
         //File operations
-        bool loadMatchesFromFile(const std::string& filePath, std::vector<Match>& outMatches);
-        bool saveFavoritesToFile(const std::string& filePath, const UserFavorites& favs);
-        bool loadFavoritesFromFile(const std::string filePath, UserFavorites& favs);
+        std::vector<Match> loadMatchesFromCsv(const std::string& filePath, std::vector<Match>& teams);
+        bool saveFavoritesToCsv(const std::string& filePath, const UserFavorites& favs) const;
+        bool loadFavoritesFromCsv(const std::string filePath, std::vector<Team>& teams, UserFavorites& favs);
 };
 
 #endif //DataManager_h 

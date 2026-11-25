@@ -16,8 +16,7 @@ class Team {
         int goalsAgainst;
 
     public:
-        //Constructors
-        Team();
+        //Constructor
         explicit Team(std::string teamName);
         
         //Getters And  Calculations

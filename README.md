@@ -1,16 +1,15 @@
 # Main-Project
 classDiagram
     class Match{
-        -string homeTeam
-        -string awayTeam
+        -Team* homeTeam
+        -Team* awayTeam
         -int homeGoals
         -int awayGoals
         -string status
         -string leagueName
-        +Match()
-        +Match(string home, string away, int hGoals, intaGoals, string stat, string league)
-        +getHomeTeam() string
-        +getAwayTeam() string
+        +Match(Team* home, Team* away, int hGoals, int aGoals, string stat, string league)
+        +getHomeTeam() Team*
+        +getAwayTeam() Team*
         +getHomeGoals() int
         +getAwayGoals() int
         +getStatus() string
@@ -27,7 +26,6 @@ classDiagram
         -int losses
         -int goalsFor
         -int goalsAgainst
-        +Team()
         +Team(string teamName)
         +getName() string
         +getPoints() int
@@ -41,40 +39,50 @@ classDiagram
         -string name
         -vector~Match~ matches
         -vector~Team~ standings
-        +League()
         +League(string leagueName)
         +getName() string
+        +getMatches() vector~Match~
         +addMatch(Match m) void
         +updateStandings() void
         +sortStandingsByPoints() void
         +displayMatches() void
         +displayStandings() void
-        +getMatches() vector~Match~
-
      }
 
      class UserFavorites {
         -vector~string~favoriteTeams
-        -string primaryFavorite
+        -Team* primaryFavorite
         +UserFavorites()
-        +addFavorite(string teamName) void
-        +removeFavorite(string teamName) void
-        +setPrimaryFavorite(string teamName) void
-        +isFavorite(string teamName) bool
-        +getPrimaryFavorite() string
+        +addFavorite(Team* team) void
+        +removeFavorite(Team* teamName) void
+        +setPrimaryFavorite(Team* team) void
+        +isFavorite(Team* team) bool
+        +getPrimaryFavorite() Team*
         +filterFavoriteMatches(vector~Match~ allMatches) vector~Match~
     }
 
     class DataManager {
-        -string fixturesFilePath
-        +DataManager()
+        -string csvFilePath
         +DataManager(string filePath)
-        +loadMatchesFromFile(string filePath, vector~Match~& outMatches) bool
-        +saveFavoritesToFile(string filePath, UserFavorites favs) bool
-        +loadFavoritesFromFile(string filePath, UserFavorites& favs) bool
+        +loadMatchesFromCsv(string filePath, vector~Match~& teams) vector~Match~
+        +saveFavoritesToCsv(string filePath, UserFavorites favs) bool
+        +loadFavoritesFromFile(string filePath, vector~Team~& teams, UserFavorites& favs) bool
+    }
+    class Dashboard {
+        -League* league 
+        -UserFavorites* favorites
+        +Dashboard(League* targetLeague, UserFavorites* userFavs)
+        +showMenu() void
+        +showOverview() void
+        +showStandings() void
+        +showFavoritesMatches() void
     }
 
     League "1" *-- "many" Match : contains
-    League "1" *-- "many" Team : manages standings
-    UserFavorites "1" o-- "many" Team : tracks names
-    DataManager ..> League : populates data
+    League "1" *-- "many" Team : owns standings
+    Match --> "2" Team : points to home and away
+    UserFavorites o-- "many" Team : points to favorites
+    DataManager ..> Match : builds from CSV
+    DataManager ..> UserFavorites : loads and saves CSV
+    Dashboard --> League : displays
+    Dashboard --> UserFavorites : displays
