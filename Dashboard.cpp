@@ -1,9 +1,8 @@
 #include "Dashboard.h"
 #include <iostream>
 
-Dashboard::Dashboard(League* targetLeague, UserFavorites* userFavs)
-    : league(targetLeague), favorites(userFavs) {}
-
+Dashboard::Dashboard(League* targetLeague, UserFavorites* userFavs, const std::vector<Match>* matchList)
+    : league(targetLeague), favorites(userFavs), matches(matchList) {}
 void Dashboard::showMenu() const {
     int choice = -1;
     while (choice !=0) {
@@ -30,4 +29,12 @@ void Dashboard::showFavoritesMatches() const {
         return;
     }
     std::cout << "Primary Favorite Team: " << primary->getName() << "\n";
+    if (!matches) return;
+
+    std::string favName = primary->getName();
+    for (size_t i = 0; i < matches->size(); i++) {
+        if ((*matches)[i].getHomeName() == favName || (*matches)[i].getAwayName() == favName) {
+            (*matches)[i].displayMatch();
+        }
+    }
 }

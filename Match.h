@@ -11,6 +11,8 @@
         Team* awayTeam;
         int homeGoals;
         int awayGoals;
+        std::string homeName;
+        std::string awayName;
         std::string status; // (FT, HT, NS[not started])
         std::string leagueName; //" like Premire league"
  
@@ -23,6 +25,8 @@
     Team* getAwayTeam() const;
     int getHomeGoals() const;
     int getAwayGoals() const;
+    std::string getHomeName() const;
+    std::string getAwayName() const;
     std::string getStatus() const;
     std::string getLeagueName() const;
 

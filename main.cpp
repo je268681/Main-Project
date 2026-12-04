@@ -1,5 +1,8 @@
+#include <vector>
 #include "UserFavorites.h"
 #include "Team.h"
+#include "Match.h"
+#include "DataManager.h"
 #include "Dashboard.h"
 
 int main() {
@@ -10,9 +13,12 @@ int main() {
     favs.addFavorite(&arsenal);
     favs.addFavorite(&chelsea);
 
-    Dashboard dashboard(nullptr, &favs);
+    DataManager dm("fixtures.csv");
+    std::vector<Match> dummyMatches;
+    std::vector<Match> loadedMatches = dm.loadMatchesFromCsv("fixtures.csv", dummyMatches);
+
+    Dashboard dashboard(nullptr, &favs, &loadedMatches);
     dashboard.showMenu();
 
     return 0;
-    
 }

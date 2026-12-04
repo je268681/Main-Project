@@ -10,9 +10,9 @@ class Dashboard {
     private:
         League* league;
         UserFavorites* favorites;
-    
+        const std::vector<Match>* matches;
     public:
-        Dashboard(League* targetLeague, UserFavorites* userFavs);
+        Dashboard(League* targetLeague, UserFavorites* userFavs, const std::vector<Match>* matchList);
 
         void showMenu() const;
         void showOverview() const;
