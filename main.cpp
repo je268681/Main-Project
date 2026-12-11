@@ -17,7 +17,11 @@ int main() {
     std::vector<Match> dummyMatches;
     std::vector<Match> loadedMatches = dm.loadMatchesFromCsv("fixtures.csv", dummyMatches);
 
-    Dashboard dashboard(nullptr, &favs, &loadedMatches);
+    const std::string leagueName = loadedMatches.empty()
+        ? "League"
+        : loadedMatches.front().getLeagueName();
+    League league(leagueName);
+    Dashboard dashboard(&league, &favs, &loadedMatches);
     dashboard.showMenu();
 
     return 0;

@@ -43,10 +43,24 @@ classDiagram
         +getName() string
         +getMatches() vector~Match~
         +addMatch(Match m) void
+        +calculateStandings(vector~Match~ matchList) vector~StandingsEntry~
         +updateStandings() void
         +sortStandingsByPoints() void
         +displayMatches() void
         +displayStandings() void
+     }
+
+     class StandingsEntry{
+        +string teamName
+        +int played
+        +int wins
+        +int draws
+        +int losses
+        +int goalsFor
+        +int goalsAgainst
+        +int goalDifference
+        +int points
+        +updateFromMatch(Match match) void
      }
 
      class UserFavorites {
