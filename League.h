@@ -21,7 +21,7 @@ struct StandingsEntry {
     void updateFromMatch(const Match& match);
 };
 
-//  Responsinlie: Manages a collection of matches and team standings
+//  Responsinlie Manages a collection of matches and team standings
 // inlcuding sorting teams by points and goal difference.
 
 class League{
