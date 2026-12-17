@@ -1,27 +1,72 @@
 #include "Dashboard.h"
 #include <iomanip>
 #include <iostream>
+#include <limits>
 
-Dashboard::Dashboard(League* targetLeague, UserFavorites* userFavs, const std::vector<Match>* matchList)
+Dashboard::Dashboard(League* targetLeague, UserFavorites* userFavs, std::vector<Match>* matchList)
     : league(targetLeague), favorites(userFavs), matches(matchList) {}
-void Dashboard::showMenu() const {
+void Dashboard::showMenu() {
     int choice = -1;
     while (choice !=0) {
-        std::cout << "\n1. Show Favorite Teams\n2. Show League Standings\n0. Exit\nChoice: ";
+        std::cout << "\n1. Show Favorite Teams\n2. Show League Standings\n"
+                     "3. Add Match Result\n0. Exit\nChoice: ";
         if (!(std::cin >> choice)) {
             std::cin.clear();
-            std::cin.ignore(10000, '\n');
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             continue;
         }
-        std::cin.ignore(10000, '\n');
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         if (choice == 1){
             showFavoritesMatches();
         } else if (choice == 2) {
             showStandings();
+        } else if (choice == 3) {
+            addMatchResult();
         }
     }
 }
 void Dashboard::showOverview() const {}
+
+void Dashboard::addMatchResult() {
+    if (!matches) {
+        std::cout << "Match results are unavailable.\n";
+        return;
+    }
+
+    std::string homeName;
+    std::string awayName;
+    std::string status;
+    std::string leagueName;
+    int homeGoals;
+    int awayGoals;
+
+    std::cout << "Home team: ";
+    if (!std::getline(std::cin, homeName)) return;
+    std::cout << "Away team: ";
+    if (!std::getline(std::cin, awayName)) return;
+    std::cout << "Home goals: ";
+    if (!(std::cin >> homeGoals)) {
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cout << "Invalid goal count. Match was not added.\n";
+        return;
+    }
+    std::cout << "Away goals: ";
+    if (!(std::cin >> awayGoals)) {
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cout << "Invalid goal count. Match was not added.\n";
+        return;
+    }
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    std::cout << "Match status: ";
+    if (!std::getline(std::cin, status)) return;
+    std::cout << "League name: ";
+    if (!std::getline(std::cin, leagueName)) return;
+
+    matches->emplace_back(homeName, awayName, homeGoals, awayGoals, status, leagueName);
+}
+
 void Dashboard::showStandings() const {
     if (!league || !matches) {
         std::cout << "Standings are unavailable.\n";
